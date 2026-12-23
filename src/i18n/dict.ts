@@ -105,9 +105,11 @@ export interface Copy {
     columnWidth: (title: string) => string;
     resizeHint: string;
     columnsHidden: (count: number) => string;
-    columnWidths: string;
+    columns: string;
+    columnsHint: string;
+    moveColumn: (title: string) => string;
     notFitted: string;
-    notFittedHint: string;
+    resetColumns: string;
     resetWidths: string;
     loadError: string;
     nothingFound: string;
@@ -540,9 +542,11 @@ const en: Copy = {
     columnWidth: (title) => (title ? `Width of the column "${title}"` : 'Column width'),
     resizeHint: 'Drag to change the width. Double click - the default width',
     columnsHidden: (count) => `Columns that did not fit: ${count}`,
-    columnWidths: 'Column widths',
-    notFitted: 'Did not fit',
-    notFittedHint: 'Widen the window or narrow other columns - they come back',
+    columns: 'Columns',
+    columnsHint: 'Tick the columns you need and drag them into your order',
+    moveColumn: (title) => `Move the column "${title}" with the up and down arrows`,
+    notFitted: 'The dimmed ones did not fit: tick one to show it instead of others',
+    resetColumns: 'Reset the columns',
     resetWidths: 'Reset the widths',
     loadError: 'Failed to load',
     nothingFound: 'Nothing found for the search and filters',
@@ -1041,10 +1045,12 @@ const ru: Copy = {
     sortReset: 'Вернуть порядок по умолчанию',
     columnWidth: (title) => (title ? `Ширина колонки «${title}»` : 'Ширина колонки'),
     resizeHint: 'Потяните, чтобы изменить ширину. Двойной щелчок – ширина по умолчанию',
-    columnsHidden: (count) => `Не поместились колонки: ${count}`,
-    columnWidths: 'Ширина колонок',
-    notFitted: 'Не поместились',
-    notFittedHint: 'Расширьте окно или сузьте другие колонки – они вернутся',
+    columnsHidden: (count) => `Столбцы, не поместились: ${count}`,
+    columns: 'Столбцы',
+    columnsHint: 'Отметьте нужные столбцы и перетащите их в своём порядке',
+    moveColumn: (title) => `Переместить столбец «${title}» стрелками вверх и вниз`,
+    notFitted: 'Серые не поместились – отметьте, чтобы показать вместо других',
+    resetColumns: 'Вернуть столбцы по умолчанию',
     resetWidths: 'Вернуть ширину по умолчанию',
     loadError: 'Ошибка загрузки',
     nothingFound: 'Ничего не найдено по поиску и фильтрам',
